@@ -139,6 +139,9 @@ export default function Portfolio() {
                     <span>Amazon</span>
                     <span>Influencer</span>
                   </div>
+                  <Link className={"btn " + styles.caseLink} href="/tricia/work/earthside-birth-pools">
+                    Read the case study
+                  </Link>
                 </div>
                 <div className="metrics">
                   <div className="metric">

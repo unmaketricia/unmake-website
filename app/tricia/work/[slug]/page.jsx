@@ -24,6 +24,21 @@ export default function CaseStudy({ params }) {
     </div></header>
     <article className="wrap">
       <div className={styles.intro}>{study.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
+      {study.results?.map(({ title, period, metrics, note }) => (
+        <section className={styles.results} key={title}>
+          <h2>{title}</h2>
+          {period && <p className={styles.resultPeriod}>{period}</p>}
+          <dl className={styles.resultGrid}>
+            {metrics.map(({ label, value }) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{value}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className={styles.resultNote}>{note}</p>
+        </section>
+      ))}
       {study.screenshots && (
         <section className={styles.screenshots}>
           <h2>Website &amp; organiser workspace</h2>
@@ -38,13 +53,14 @@ export default function CaseStudy({ params }) {
         </section>
       )}
       {study.sections.map(({ title, paragraphs }) => <section className={styles.section} key={title}><h2>{title}</h2><div>{paragraphs.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div></section>)}
+      {study.dataNote && <p className={styles.dataNote}>{study.dataNote}</p>}
       <section className={styles.details}><h2>Technology &amp; platforms</h2><ul>{study.technologies.map(tool => <li key={tool}>{tool}</li>)}</ul><h2>Key competencies demonstrated</h2><ul>{study.competencies.map(skill => <li key={skill}>{skill}</li>)}</ul></section>
       <div className={styles.actions}>
         <a className="btn" href={study.link} target="_blank" rel="noopener noreferrer">{study.linkLabel}</a>
         {study.report && <a className="btn ghost" href={study.report} download>Download the case study (PDF)</a>}
         <a className="btn ghost" href="mailto:tricia@un-make.com">Discuss a similar project</a>
       </div>
-      <nav className={styles.related} aria-label="Other case studies">{Object.entries(caseStudies).filter(([slug]) => slug !== params.slug).map(([slug, other]) => <Link className="textlink" href={"/tricia/work/" + slug} key={slug}>Next case study: {other.title}</Link>)}</nav>
+      <nav className={styles.related} aria-label="Other case studies">{Object.entries(caseStudies).filter(([slug]) => slug !== params.slug).map(([slug, other]) => <Link className="textlink" href={"/tricia/work/" + slug} key={slug}>{other.title}</Link>)}</nav>
     </article>
   </main>;
 }
