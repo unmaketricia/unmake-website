@@ -24,7 +24,7 @@ export default function CaseStudy({ params }) {
     </div></header>
     <article className="wrap">
       <div className={styles.intro}>{study.intro.map(paragraph => <p key={paragraph}>{paragraph}</p>)}</div>
-      {study.results?.map(({ title, period, metrics, note }) => (
+      {study.results?.map(({ title, period, metrics, note, evidence }) => (
         <section className={styles.results} key={title}>
           <h2>{title}</h2>
           {period && <p className={styles.resultPeriod}>{period}</p>}
@@ -37,6 +37,23 @@ export default function CaseStudy({ params }) {
             ))}
           </dl>
           <p className={styles.resultNote}>{note}</p>
+          {evidence && (
+            <figure className={styles.resultEvidence}>
+              <Image
+                src={evidence.src}
+                width={evidence.width}
+                height={evidence.height}
+                alt={evidence.alt}
+                unoptimized
+              />
+              <figcaption>
+                <p>{evidence.caption}</p>
+                <a className="textlink" href={evidence.src} target="_blank" rel="noopener noreferrer">
+                  {evidence.linkLabel}
+                </a>
+              </figcaption>
+            </figure>
+          )}
         </section>
       ))}
       {study.screenshots && (

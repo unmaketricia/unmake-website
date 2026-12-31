@@ -40,6 +40,19 @@
   margin-top: 8px;
 }
 .resultNote, .dataNote { color: var(--muted); font-size: .9rem; max-width: 78ch; }
+.resultEvidence { margin: 24px 0 0; }
+.resultEvidence img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.resultEvidence figcaption {
+  color: var(--muted);
+  font-size: .9rem;
+  margin-top: 12px;
+}
+.resultEvidence figcaption p { max-width: 78ch; margin-bottom: 8px; }
 .dataNote { margin-bottom: 24px; }
 .screenshots { border-top: 1px solid var(--line); padding: 40px 0; }
 .screenshots h2 { margin-bottom: 24px; font-size: clamp(1.6rem, 3vw, 2.1rem); }
